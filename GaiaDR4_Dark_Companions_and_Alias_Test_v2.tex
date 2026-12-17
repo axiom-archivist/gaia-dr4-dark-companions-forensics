@@ -1,0 +1,405 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[top=0.78in,bottom=0.82in,left=0.66in,right=0.66in,columnsep=0.24in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{placeins}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[authoryear,round]{natbib}
+\setlength{\bibsep}{1.5pt}
+\usepackage{url}
+\usepackage{hyperref}
+
+\definecolor{aasblue}{HTML}{1A4B84}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=aasblue,
+  citecolor=aasblue,
+  urlcolor=aasblue,
+  pdftitle={Candidate Dark Companions in Gaia DR4 Systems Without Catalogued Masses, and a 101-Day Orbit Alias Test},
+  pdfauthor={Yassir Essai},
+  pdfsubject={Gaia DR4 astrometric binaries, compact-object candidates, epoch-astrometry alias analysis},
+  pdfkeywords={Gaia DR4, astrometry, spectroscopic binaries, neutron stars, black holes, epoch astrometry, aliasing}
+}
+
+% Prevent stretched word gaps in narrow two-column prose around long Gaia table names & IDs
+\emergencystretch=2.2em
+
+% Clean two-column float packing and raggedbottom (prevents stretched References gaps)
+\raggedbottom
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\dblfloatpagefraction}{0.80}
+\renewcommand{\textfraction}{0.08}
+\setcounter{dbltopnumber}{3}
+
+% Running header & footer
+\setlength{\headheight}{13pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Essai (2026)}}
+\fancyhead[R]{\footnotesize\textsc{Gaia DR4 Dark-Companion Candidates \& 101-Day Alias Test}}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Clean, concise section headings
+\titleformat{\section}{\normalsize\bfseries\uppercase}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\small\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{9pt}{3.5pt}
+\titlespacing*{\subsection}{0pt}{6.5pt}{2.5pt}
+
+\begin{document}
+
+\twocolumn[{
+\begin{center}
+  {\footnotesize\textsc{Preprint (Revised v2) --- December 17, 2026}}\par\vspace{5pt}
+  {\LARGE\bfseries Candidate Dark Companions in Gaia DR4 Systems Without Catalogued Masses, and a 101-Day Orbit Alias Test\par}
+  \vspace{8pt}
+  {\large Yassir Essai\textsuperscript{1}}\par\vspace{3pt}
+  {\small\textit{\textsuperscript{1}Independent Researcher, Sal\'e, Morocco \quad|\quad GitHub: \texttt{axiom-archivist}}}
+\end{center}
+\vspace{5pt}
+\hrule height 0.6pt
+\vspace{6pt}
+\begin{center}
+  \textbf{\small ABSTRACT}
+\end{center}
+\vspace{-4pt}
+{\small\noindent
+We investigate two regimes in Gaia Data Release 4 (DR4) where summary-catalogue screening for dormant compact companions ($\sim 1.7\text{--}2.4\,M_\odot$) requires epoch-level astrometric verification. First, we mine a selection gap consisting of non-variable, unblended evolved binaries with an astrometric \texttt{Orbital} solution (no \texttt{AstroSpectroSB1} or eclipsing row), a matching radial-velocity orbit, and no entry in \texttt{gaiadr4.nss\_masses}. Starting from 44,221 initial \texttt{Orbital} $\times$ \texttt{rvs\_two\_body\_orbit} pairs, photometric, mass-function ($f_{M,\mathrm{ast}} \ge 0.55\,M_\odot$), and quality cuts isolate 35 systems without \texttt{nss\_masses} rows and 18 clean \texttt{NON\_VARIABLE} candidates, from which we inspect ten in calibrated 66-month \texttt{epoch\_astrometry}. Excluding one blended/neighboured source and demoting one system (\texttt{G6}, $a_0/a_1 = 0.843 \pm 0.056$) for photocenter dilution leaves eight candidates: six supported by independent \texttt{nss\_two\_body\_orbit} \texttt{SB1} orbits (Tier~1: \texttt{G3}, \texttt{G2}, \texttt{G1}; Tier~2A: \texttt{G8}, \texttt{G5}, \texttt{G7}) and two provisional LIA-only systems (Tier~2B: \texttt{T8}, \texttt{T4}). For the three Tier~1 systems ($G = 12.1\text{--}12.7$, $22.9\text{--}33.4\,\mu\mathrm{as}$ residual SD), pairing independent \texttt{SB1} velocities with final astrometric inclinations yields $a_0/a_1 = 0.917\text{--}1.023$ and deprojected masses $M_2 = 1.74\text{--}2.26\,M_\odot$ (for trial $M_1 = 1.0\text{--}1.5\,M_\odot$), strongly disfavouring single main-sequence companions and placing equal-mass inner triples in $+2.4\sigma$ to $+6.0\sigma$ nominal tension under catalogue parallaxes (sensitive to parallax zero-point shifts). Second, following \citet{Kumar2026}'s prior flag of \texttt{Gaia DR4 5548704572242388224} ($P = 101.42\,\mathrm{d}$, \texttt{nss\_masses} $M_2 = 3.08\,M_\odot$) as a probable scan-law artefact, we quantify its 78-transit epoch astrometry. Under both fixed-shape and equal-flexibility free-$(P,e,\phi)$ fits, a long-period orbit family ($P \approx 2131\text{--}3000\,\mathrm{d}$) is favoured over $101.4\,\mathrm{d}$ by $\Delta\chi^2 = 25\text{--}29$ (persisting at $\Delta\chi^2 = 17\text{--}25$ under $0.05\text{--}0.10\,\mathrm{mas}$ added FoV noise), indicating that the catalogue mass-gap inference is not secure and that the data are consistent with a lower-mass companion on a multi-year orbit. We provide nominal post-2027 radial-velocity and conjunction phase markers to guide spectroscopic follow-up.\par}
+\vspace{5pt}
+{\footnotesize\noindent\textbf{Keywords:} astrometry --- binaries: spectroscopic --- stars: black holes --- stars: neutron --- catalogs --- methods: data analysis}
+\vspace{7pt}
+\hrule height 0.6pt
+\vspace{12pt}
+}]
+
+\section{Introduction}
+
+Gaia Data Release 4 (DR4; released 2026 December~2; \citealt{GaiaDR4}) extends the astrometric baseline to 66~months and publishes calibrated epoch astrometry, epoch photometry, and non-single-star (NSS) orbital solutions for large subsets of Galactic stars \citep{Arenou2026}. Building on DR3 benchmarks (\textit{Gaia} BH1, BH2, BH3, and the $1.9\,M_\odot$ neutron-star candidate Gaia~NS1; \citealt{ElBadry2024}), early DR4 searches for dormant compact objects have focused primarily on combined \texttt{AstroSpectroSB1} orbits, sources with populated primary masses in \texttt{gaiadr4.nss\_masses} or the Gaia Astrometric Multiple Systems (GAMS) triage catalogue \citep{Shahaf2026}, and main-sequence primaries ($\log g \ge 3.8$) where hierarchical luminous triples can be constrained directly from astrometric mass-ratio functions.
+
+Two complementary issues arise from summary-catalogue screening:
+\begin{enumerate}
+  \item \textbf{Selection gap (missing \texttt{nss\_masses} rows):} Evolved subgiants and giants lacking a primary-mass entry in \texttt{gaiadr4.nss\_masses} (GAMS \texttt{m1\_status=no\_row}) and carrying a standalone \texttt{Orbital} row (without \texttt{AstroSpectroSB1}) alongside a separate radial-velocity solution (\texttt{SB1} or \texttt{rvs\_two\_body\_orbit}) are bypassed by \texttt{nss\_masses}-based and \texttt{AstroSpectroSB1}-based pipelines.
+  \item \textbf{Short-period scanning-law aliases:} Conversely, short-period astrometric orbits near the ecliptic poles can yield apparent mass-gap companions in \texttt{nss\_masses} when long-period orbital motion beats with Gaia's precession cadence.
+\end{enumerate}
+
+Here we examine both regimes using Gaia DR4's calibrated 66-month \texttt{epoch\_astrometry}, independent \texttt{SB1} orbits, and archival multi-band photometry. Section~\ref{sec:method} defines the selection funnel, epoch-astrometry fitting model, and photocenter-ratio methodology. Section~\ref{sec:candidates} presents eight retained dark-companion candidates separated by spectroscopic evidence tier (six \texttt{SB1}-supported, two provisional LIA-only) alongside one demoted luminous-dilution control. Section~\ref{sec:alias} presents our epoch-level alias test for \texttt{Gaia DR4 5548704572242388224}, explicitly building upon \citet{Kumar2026}'s prior artefact warning. Section~\ref{sec:ephem} tabulates nominal post-2027 phase markers with propagated period uncertainties, and Section~\ref{sec:novelty} documents our December~17, 2026 prior-mention audit and archive manifest.
+
+\section{Data Selection and Methodology}\label{sec:method}
+
+\subsection{All-Sky Sample Selection Funnel}
+We queried the ESA Gaia DR4 TAP archive (2026 December~16--17) by joining \path{gaiadr4.nss_two_body_orbit} (\path{solution_type='Orbital'}, $a_0 > 0.20\,\mathrm{mas}$, $\mathrm{significance} \ge 8.0$, $\mathrm{gof} < 5.0$), \path{gaiadr4.rvs_two_body_orbit} ($K_1 > 8.0\,\mathrm{km\,s^{-1}}$, $K_1/\sigma_{K_1} > 6.0$, $P > 25\,\mathrm{d}$, non-null inclination), and \path{gaiadr4.gaia_source} ($\varpi > 0.2\,\mathrm{mas}$, $\varpi/\sigma_\varpi > 8.0$, \path{ipd_frac_multi_peak=0}). The exact per-stage counts (unique \path{source_id} values) are:
+\begin{itemize}
+  \item \textbf{44,221} initial \texttt{Orbital} $\times$ \texttt{rvs\_two\_body\_orbit} pairs prior to mass-function or black-hole-table cuts.
+  \item \textbf{439} high-mass-function, near-unity-ratio candidates after excluding \path{gaiadr4.bh_two_body_orbit} (126 rows) and \path{rv_assumed_sb2=True}, and requiring photocenter mass function $f_{M,\mathrm{ast}} \ge 0.55\,M_\odot$, $P_{\mathrm{RVS}}/P_{\mathrm{ast}} \in [0.88, 1.12]$, and preliminary $a_0/a_{1,\mathrm{RVS}} \in [0.80, 1.25]$.
+  \item \textbf{35} systems absent from \path{gaiadr4.nss_masses} and lacking any \texttt{AstroSpectroSB1}, \texttt{EclipsingBinary}, or \texttt{EclipsingSpectroSB1} row in \path{nss_two_body_orbit}.
+  \item \textbf{18} clean non-variable systems after cross-matching \path{gaiadr4.spurious_signal} and GAMS (queried 2026 December~16) and requiring \path{phot_variable_flag='NON_VARIABLE'}, \path{blended=0}, \path{gof < 3.5}, \path{astro_scanangle_ampl35_over_error < 3.0}, \path{q_nss41_orbit_cuts=True}, and excluding the variable bright benchmark \texttt{5870595225631274624} ($G=9.33$, $P=115.4\,\mathrm{d}$).
+  \item \textbf{10} systems selected for epoch-astrometry inspection (our initial two Galactic-plane leads \texttt{T8} and \texttt{T4}, plus the eight highest-$f_{M,\mathrm{ast}}$ / lowest-luminosity hosts \texttt{G1}--\texttt{G8}). The remaining eight unvetted clean systems (\texttt{527548397728026496}, \texttt{2082407093809015552}, \texttt{5529716556194637184}, \texttt{5538297179299213824}, \texttt{5311637461454724608}, \texttt{5348594005752835584}, \texttt{5959512524828418432}, \texttt{5942872825078311552}) are preserved in our archived CSV table; this paper therefore represents a targeted 10-of-18 epoch audit rather than a complete raw-epoch census.
+  \item \textbf{9} vetted systems after excluding \texttt{G4} (\texttt{4104409943708496384}), which showed a $<3''$ Gaia neighbour, one multipeak epoch transit (note that source-level \path{ipd_frac_multi_peak=0} can differ from individual-transit flags), low orbital-to-scan-angle ratio ($1.7\times$), and no separate \texttt{SB1} row.
+  \item \textbf{8} retained candidates (\textbf{6 \texttt{SB1}-supported} + \textbf{2 LIA-only provisional}) plus \textbf{1 demoted control} (\texttt{G6}).
+\end{itemize}
+
+\subsection{Calibrated 66-Month \texttt{epoch\_astrometry} Refitting}
+For each inspected source we downloaded Gaia DR4's calibrated along-scan (AL) epoch centroids (\path{EPOCH_ASTROMETRY} VOTables via ESA DataLink; \citealt{GaiaDR4}). Per the DR4 epoch-astrometry schema, AL centroids (\path{centroid_pos_al}) and formal errors are in mas, \path{scan_pos_angle} ($\psi$, measured east of north) is in degrees, and \path{obs_time_tcb} is in nanoseconds since J2010.0~TCB at Gaia (distinct from the J2017.5 orbit reference epoch). We retain only CCD measurements with \path{used_by_agis_al=True} and finite positive errors, convert $\psi$ globally from degrees to radians across all transits, and combine each field-of-view (FoV) transit's valid AF CCDs into an inverse-variance-weighted transit epoch $(t_k, \eta_k, \sigma_k, \psi_k, \Pi_{\mathrm{AL},k})$ using formal centroid uncertainties (which include ESA's calibration term, without adding five-parameter excess noise). Because inter-visit scan-angle and calibration correlations are not modelled in a diagonal likelihood, we also evaluate additive FoV noise floors ($0.05\text{--}0.10\,\mathrm{mas}$) in Section~\ref{sec:alias}.
+
+At fixed trial orbital shape $(P, e, T_0)$, we fit both a five-parameter single-star model and a nine-linear-parameter Keplerian Thiele--Innes model following ESA's standard pairing for $\psi$ measured east of north \citep{Halbwachs2023}:
+\begin{align}
+  \eta(t_k) &= \bigl[\Delta\alpha^*_0 + \mu_{\alpha^*} t_k + B X(t_k) + G Y(t_k)\bigr]\sin\psi_k \nonumber\\
+            &\quad + \bigl[\Delta\delta_0 + \mu_\delta t_k + A X(t_k) + F Y(t_k)\bigr]\cos\psi_k + \varpi \Pi_{\mathrm{AL},k},
+\label{eq:al_model}
+\end{align}
+where $X(t)=\cos E(t)-e$ and $Y(t)=\sqrt{1-e^2}\sin E(t)$ are evaluated via Newton--Raphson solution of Kepler's equation. We verified Eq.~\eqref{eq:al_model} on a noiseless synthetic orbit ($a_0=1.25\,\mathrm{mas}$, $i=82.5^\circ$), recovering $a_0$ and $i$ to $<10^{-4}$; note that swapping the column labels $(A,F)\leftrightarrow(B,G)$ leaves the design subspace, $\chi^2$, residual SD, and $a_0$ strictly invariant while inverting handedness ($i\leftrightarrow 180^\circ - i$). For each source we compute the conditional improvement $\Delta\chi^2 = \chi^2_5 - \chi^2_9$, nominal conditional $F = (\Delta\chi^2/4)/(\chi^2_9/[N_{\mathrm{tr}}-9])$, unweighted residual standard deviation (SD, in $\mu\mathrm{as}$), a $2\psi+3\psi$ scan-angle harmonic control ($\mathrm{Orb/SA} = \Delta\chi^2_{\mathrm{orb}}/\Delta\chi^2_{\mathrm{SA}}$), exact Leave-One-Transit-Out Jackknife minimum $\Delta\chi^2$, and 50--100$\times$ transit-resampling period-recovery fractions within $\pm 20\%$ of $P_{\mathrm{cat}}$ (\texttt{Boot}$_{20\%}$). Because $(P,e,T_0)$ are searched or fixed externally, nominal $F$ values and \texttt{Boot}$_{20\%}$ fractions are stability diagnostics rather than calibrated global false-alarm probabilities.
+
+\subsection{Photocenter Darkness Test and Mass Functions}
+The Keplerian astrometric photocenter mass function (in $M_\odot$, for angular $a_0,\varpi$ in consistent units and $P_{\mathrm{ast}}$ in Julian years) is
+\begin{equation}
+  f_{M,\mathrm{ast}} = \frac{(a_0/\varpi)^3}{(P_{\mathrm{ast}}/\mathrm{yr})^2}.
+\label{eq:fm_ast}
+\end{equation}
+As documented in ESA DR4 \S6.1.1.3 \citep{GaiaDR4} and \citet{Bashi2026}, \path{rvs_two_body_orbit} (LIA) inherits its orbital shape $(P,e,i)$ from preliminary astrometry; agreement between $P_{\mathrm{ast}}$ and $P_{\mathrm{LIA}}$ is therefore not an independent spectroscopic period recovery. Crucially, seven of our nine vetted systems (\texttt{G1, G2, G3, G5, G6, G7, G8}) possess separate, independent \texttt{SB1} solutions in \path{nss_two_body_orbit} (21--42 good RVS observations, $\mathrm{significance}=15.4\text{--}69.5$, leave-one-out period robustness \path{bootstrap_probability=1.0}). For these seven systems we pair the independent \texttt{SB1} parameters $(K_1, P_{\mathrm{SB1}}, e_{\mathrm{SB1}})$ directly with the \textit{final} catalogue astrometric inclination $i_{\mathrm{final}}$ and $a_{0,\mathrm{final}}$, while grouping \texttt{T8} and \texttt{T4} separately as provisional LIA-only candidates.
+
+With $K_1$ in $\mathrm{km\,s^{-1}}$, $P_{\mathrm{RV}}$ in seconds, $\mathrm{AU}=1.495978707\times 10^8\,\mathrm{km}$, and $\varpi$ in mas, the deprojected angular barycentric semimajor axis of the luminous primary is
+\begin{equation}
+  a_{1,\mathrm{RV}} = \frac{K_1 P_{\mathrm{RV}} \sqrt{1-e_{\mathrm{RV}}^2}}{2\pi\,\mathrm{AU}\,|\sin i_{\mathrm{final}}|}\,\varpi,
+\label{eq:a1_rv}
+\end{equation}
+and the spectroscopic mass function $f_{M,\mathrm{RV}} = P_{\mathrm{RV}} K_1^3 (1-e_{\mathrm{RV}}^2)^{3/2}/(2\pi G)$ satisfies $M_2^3/(M_1+M_2)^2 = f_{M,\mathrm{RV}}/|\sin i_{\mathrm{final}}|^3$. For mass ratio $q = M_2/M_1$ and $G$-band companion-to-primary flux ratio $l = L_2/L_1$, the observed photocenter semimajor axis obeys
+\begin{equation}
+  \frac{a_{0,\mathrm{final}}}{a_{1,\mathrm{RV}}} = \left|1 - \frac{l}{1+l}\frac{1+q}{q}\right| = \frac{|q - l|}{q(1+l)},
+\label{eq:a0_a1}
+\end{equation}
+which equals unity for a dark companion ($l=0$) and decreases linearly on the primary-dominated branch ($l \le q$; for an inner binary triple, $l$ represents total inner-pair light assuming inner photocenter motion averages out). Because noise fluctuations above unity do not prove $l=0$, we truncate $a_0/a_1 > 1$ at $l=0$ when reporting implied $l_{\mathrm{med}}$ and compute formal $2\sigma$ upper limits from $a_0/a_1 - 2\sigma_{a_0/a_1}$. Uncertainties are propagated via 20,000 independent Gaussian draws (seed 2026) in $(K_1, P_{\mathrm{RV}}, e_{\mathrm{RV}}, i_{\mathrm{final}}, \varpi, a_0, P_{\mathrm{ast}})$. Companion masses are evaluated for two illustrative trial primary masses, $M_1 \in \{1.0, 1.5\}\,M_\odot$ (not measured host-mass intervals), and checked under GAMS's per-source parallax zero-point offset ($\Delta\varpi = +0.049\text{--}0.066\,\mathrm{mas}$).
+
+\section{Eight Dark-Companion Candidates and Control}\label{sec:candidates}
+
+Tables~\ref{tab:master}--\ref{tab:darkness} summarize the catalogue parameters, 66-month epoch-astrometry fits, and photocenter-darkness tests for all nine vetted systems (six \texttt{SB1}-supported candidates, two provisional LIA-only candidates, and one demoted control \texttt{G6}). Distances in Table~\ref{tab:master} are rounded inverse NSS parallaxes ($1/\varpi_{\mathrm{NSS}}$); $M_{G,0}$ is GAMS extinction-corrected \path{ce_mg}, while $T_{\mathrm{eff}}$ and $\log g$ are \path{gaia_source} GSP-Phot values.
+
+\begin{table*}[t!]
+\centering
+\caption{Catalogue Astrometric and Spectroscopic Parameters of the Nine Vetted Systems.}
+\label{tab:master}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+ID (Tier) & Gaia DR4 Source ID & $1/\varpi$ [pc] & $G$ & $M_{G,0}$ & $T_{\mathrm{eff}}/\log g$ & RV ($N$) & $P_{\mathrm{ast}}/P_{\mathrm{RV}}$ [d] & $e_{\mathrm{RV}}$ & $K_1$ [km/s] & $i_{\mathrm{final}}$ [$^\circ$] \\
+\midrule
+G3 (T1 (SB1)) & \texttt{6741195537533576704} & 2071 & 12.12 & +0.11 & 4258/2.12 & SB1 (29) & 905.8/911.1 & 0.498 & $23.00\pm0.40$ & $84.7\pm0.6$ \\
+G2 (T1 (SB1)) & \texttt{2144364470950982272} & 1578 & 12.64 & +1.65 & 4483/2.65 & SB1 (42) & 464.4/460.7 & 0.329 & $20.75\pm0.30$ & $126.8\pm1.1$ \\
+G1 (T1 (SB1)) & \texttt{5296714339868296192} & 1504 & 12.65 & +1.39 & 4764/3.18 & SB1 (34) & 1028.0/1022.9 & 0.543 & $23.08\pm0.82$ & $79.0\pm0.6$ \\
+\midrule
+G8 (T2A (SB1)) & \texttt{5349312674038365440} & 3570 & 13.78 & +0.64 & 4792/2.50 & SB1 (22) & 1079.7/1099.0 & 0.132 & $18.10\pm1.18$ & $98.9\pm1.3$ \\
+G5 (T2A (SB1)) & \texttt{5930546436381811840} & 3466 & 12.62 & -0.34 & 4032/1.67 & SB1 (21) & 833.7/841.1 & 0.280 & $11.65\pm0.42$ & $34.3\pm2.7$ \\
+G7 (T2A (SB1)) & \texttt{6148356601757179008} & 2581 & 12.99 & +0.56 & 4877/2.90 & SB1 (42) & 561.7/557.3 & 0.036 & $12.77\pm0.48$ & $37.4\pm2.3$ \\
+\midrule
+T8 (T2B (LIA)) & \texttt{4068184952623257856} & 1526 & 13.57 & +0.26 & 4709/2.16 & LIA (14) & 1187.3/1197.0 & 0.031 & $17.54\pm1.60$ & $95.2\pm0.9$ \\
+T4 (T2B (LIA)) & \texttt{5944524394591680896} & 2143 & 14.23 & +0.01 & 4625/2.35 & LIA (17) & 1593.0/1532.3 & 0.556 & $21.37\pm2.73$ & $98.5\pm1.3$ \\
+\midrule
+G6 (Demoted) & \texttt{2207907760480934400} & 1535 & 14.00 & -0.90 & 6889/2.90 & SB1 (33) & 597.5/593.0 & 0.053 & $25.13\pm1.49$ & $66.5\pm1.3$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+\begin{table*}[t!]
+\centering
+\caption{Calibrated 66-Month \texttt{epoch\_astrometry} Fixed-Shape Verification Scorecard.}
+\label{tab:raw_al}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ID & $N_{\mathrm{tr}}$ & mp/bl/$n_{3''}$ & $\chi^2_{\nu,5}\to\chi^2_{\nu,9}$ & $\Delta\chi^2$ & $F$-stat & SD [$\mu$as] & Orb/SA & JK min $\Delta\chi^2$ & Boot$_{20\%}$ \\
+\midrule
+G3 & 57 & 0/0/0 & 145.1 $\to$ 0.88 & 7,502 & 2,135.9 & 22.9 & 16.5$\times$ & 6,541 & 100\% \\
+G2 & 78 & 0/0/0 & 151.6 $\to$ 0.95 & 11,003 & 2,882.6 & 26.6 & 43.8$\times$ & 10,437 & 100\% \\
+G1 & 73 & 0/0/0 & 347.8 $\to$ 1.47 & 23,553 & 4,004.3 & 33.4 & 32.0$\times$ & 20,413 & 100\% \\
+\midrule
+G8 & 100 & 0/0/0 & 35.8 $\to$ 1.16 & 3,291 & 706.6 & 45.0 & 45.9$\times$ & 3,097 & 100\% \\
+G5 & 69 & 0/0/0 & 95.8 $\to$ 0.78 & 6,082 & 1,942.2 & 24.0 & 20.4$\times$ & 5,776 & 100\% \\
+G7 & 84 & 0/0/0 & 76.2 $\to$ 1.01 & 5,941 & 1,475.1 & 31.2 & 9.5$\times$ & 5,540 & 100\% \\
+\midrule
+T8 & 67 & 0/0/0 & 275.3 $\to$ 3.38 & 16,871 & 1,249.5 & 69.3 & 2.5$\times$ & 15,181 & 100\% \\
+T4 & 49 & 0/0/0 & 53.8 $\to$ 0.84 & 2,335 & 695.0 & 45.0 & 7.8$\times$ & 1,918 & 19\%* \\
+\midrule
+G6 & 80 & 0/0/0 & 80.7 $\to$ 1.28 & 5,961 & 1,160.7 & 52.0 & 150.7$\times$ & 5,510 & 100\% \\
+\bottomrule
+\end{tabular}
+}
+\smallskip
+\begin{minipage}{\textwidth}
+\scriptsize \textit{Notes:} All rows show catalogue-shape fixed-$(P,e,T_0)$ fits (9 linear parameters) on $N_{\mathrm{tr}}$ AGIS-used FoV transits; mp/bl/$n_{3''}$ counts transits with multipeak$>0$, blended$>0$, and Gaia DR4 neighbours within $3''$. SD is unweighted residual standard deviation. *For \texttt{T4}, the catalogue-shape fit ($P=1593.0\,\mathrm{d}$) gives $\chi^2_\nu=0.840$, $\Delta\chi^2=2335.5$, $\mathrm{SD}=45.0\,\mu\mathrm{as}$, and circular global bootstrap recovery $19/100$ (median $1273.5\,\mathrm{d}$); on a 2D $(P,e)$ grid, the eccentric optimum ($P=1550\,\mathrm{d}, e=0.60$, $\chi^2_\nu=0.829$, $\Delta\chi^2=2335.9$, $\mathrm{SD}=44.8\,\mu\mathrm{as}$) improves on the best circular fit ($1250\,\mathrm{d}$, $\chi^2=146.9$) by $\Delta\chi^2=+113.8$, with a local fixed-$e=0.60$ 50-draw median of $1550\,[1450\text{--}1600]\,\mathrm{d}$. For \texttt{T8}, catalogue $P=1187.3\,\mathrm{d}$, full-sample circular periodogram peak $1198.5\,\mathrm{d}$, and 100-draw circular bootstrap median $1210.6\,\mathrm{d}$ ($100/100$ within $\pm 20\%$).
+\end{minipage}
+\end{table*}
+
+\begin{table*}[t!]
+\centering
+\caption{Photocenter Darkness, Companion Masses, Zero-Point Sensitivity, and Benchmark Luminous-Companion Tensions.}
+\label{tab:darkness}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ID & $a_0/a_1$ & $(a_0/a_1)_{\mathrm{ZP}}$ & $l_{\mathrm{med}}$ ($l_{2\sigma}$) & $M_{2,\min}^{1.5}$ & $M_{2,\mathrm{RV}}^{1.0}$ & $M_{2,\mathrm{RV}}^{1.5}$ [$M_\odot$] & $M_{2,\mathrm{ast}}^{1.5}$ (ZP) & 1-MS / Triple \\
+\midrule
+G3 & $1.023\pm0.035$ & 0.923 & 0.0\% ($<2.9$\%) & 2.15 & 1.82 & $2.17\pm0.07$ & 2.27 (1.92) & $+9.5\sigma$/$+2.4\sigma$ \\
+G2 & $0.936\pm0.024$ & 0.859 & 3.9\% ($<7.0$\%) & 1.47 & 1.74 & $2.08\pm0.07$ & 1.85 (1.62) & $+29.1\sigma$/$+6.0\sigma$ \\
+G1 & $0.917\pm0.037$ & 0.834 & 5.3\% ($<10.4$\%) & 2.19 & 1.90 & $2.26\pm0.14$ & 1.95 (1.68) & $+18.2\sigma$/$+3.4\sigma$ \\
+\midrule
+G8 & $0.988\pm0.088$ & 0.799 & 0.7\% ($<12.2$\%) & 2.01 & 1.71 & $2.05\pm0.22$ & 2.03 (1.46) & $+4.4\sigma$/$+0.8\sigma$ \\
+G5 & $1.102\pm0.096$ & 0.916 & 0.0\% ($<5.5$\%) & 0.89 & 1.71 & $2.04\pm0.26$ & 2.42 (1.79) & $+3.0\sigma$/$+1.4\sigma$ \\
+G7 & $1.087\pm0.078$ & 0.931 & 0.0\% ($<3.9$\%) & 0.88 & 1.49 & $1.80\pm0.18$ & 2.04 (1.60) & $+4.6\sigma$/$+1.8\sigma$ \\
+\midrule
+T8 & $1.007\pm0.095$ & 0.930 & 0.0\% ($<11.8$\%) & 2.03 & 1.70 & $2.04\pm0.30$ & 2.08 (1.83) & $+3.2\sigma$/$+0.7\sigma$ \\
+T4 & $1.060\pm0.227$ & 0.959 & 0.0\% ($<32.1$\%) & 2.37 & 2.04 & $2.42\pm0.59$ & 2.42 (2.05) & $+1.9\sigma$/$+0.6\sigma$ \\
+\midrule
+G6 & $0.843\pm0.056$ & 0.773 & 11.5\% ($<21.6$\%) & 2.49 & 2.48 & $2.90\pm0.31$ & 2.14 (1.86) & $+2.5\sigma$/$-1.7\sigma$ \\
+\bottomrule
+\end{tabular}
+}
+\smallskip
+\begin{minipage}{\textwidth}
+\scriptsize \textit{Notes:} $M_{2,\min}^{1.5}$ ($\sin i=1$), $M_{2,\mathrm{RV}}^{1.0}$, and $M_{2,\mathrm{RV}}^{1.5}$ are consistent point estimates from Table~\ref{tab:master} inputs paired with Monte Carlo $1\sigma$ uncertainties (for \texttt{T4} and \texttt{G6}, skewed large-error MC medians are $2.30\pm0.59$ and $2.86\pm0.31\,M_\odot$, respectively). $(a_0/a_1)_{\mathrm{ZP}}$ and ZP-corrected $M_{2,\mathrm{ast}}^{1.5}$ apply GAMS's per-source parallax shift ($\Delta\varpi = +0.049\text{--}0.066\,\mathrm{mas}$). The last column reports formal $\sigma$ tension between observed $a_0/a_1$ and predicted dilution for a single MS star ($M_G = 4.7 - 8.8\log_{10}M$) or equal-mass inner MS+MS pair ($M_G = 4.7 - 8.5\log_{10}[M/2] - 0.753$) at $M_{G,0}$ and $M_1=1.5\,M_\odot$.
+\end{minipage}
+\end{table*}
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=\textwidth]{Phase9_Gold8_True9p_Orbits_Grid}
+\caption{Phase~9 screening montage of calibrated 66-month 1D AL orbital fits for \texttt{G1}--\texttt{G8} (observed minus five-parameter fit vs.\ nine-linear-parameter orbital model). \texttt{G1, G2, G3, G5, G7, G8} are retained \texttt{SB1}-supported candidates ($22.9\text{--}45.0\,\mu\mathrm{as}$ SD, $\chi^2_\nu=0.78\text{--}1.47$). Upper-right panel \texttt{G4} (\texttt{4104409943708496384}) was subsequently excluded due to a $<3''$ neighbour, one multipeak transit, and no \texttt{SB1} row; \texttt{G6} (\texttt{2207907760480934400}) was demoted for photocenter dilution. Panel titles carry preliminary LIA screening tags; final \texttt{SB1} and astrometric masses are given in Table~\ref{tab:darkness}.}
+\label{fig:grid}
+\end{figure*}
+
+\subsection{Tier~1: \texttt{SB1}-Supported Priority Candidates (\texttt{G3}, \texttt{G2}, \texttt{G1})}
+Three bright ($G = 12.12\text{--}12.65$), nearby ($1.50\text{--}2.07\,\mathrm{kpc}$) systems combine independent \texttt{SB1} orbits, $22.9\text{--}33.4\,\mu\mathrm{as}$ epoch-astrometry fits, and low inferred companion flux:
+\begin{itemize}
+  \item \textbf{\texttt{G3}} (\texttt{6741195537533576704}): A 29-observation \texttt{SB1} orbit ($P=911.11\pm 1.36\,\mathrm{d}$, $e=0.498$, $K_1=23.00\pm 0.40\,\mathrm{km\,s^{-1}}$, $\mathrm{sig}=58.2$) matches the final astrometric orbit ($P=905.75\,\mathrm{d}$, $i=84.66^\circ\pm 0.64^\circ$, $\mathrm{SD}=22.9\,\mu\mathrm{as}$, $\chi^2_\nu=0.88$). The photocenter ratio $a_0/a_1 = 1.023\pm 0.035$ ($0.923$ ZP-corrected) implies $l_{\mathrm{med}}=0.0\%$ ($l<2.9\%$ at $2\sigma$) and $M_{2,\mathrm{RV}} = 1.82\text{--}2.17\pm 0.07\,M_\odot$ ($M_{2,\min}=2.15\,M_\odot$ at $M_1=1.5\,M_\odot$), placing a single MS companion at $+9.5\sigma$ and an equal-mass $1.08+1.08\,M_\odot$ inner pair at $+2.4\sigma$ nominal tension under catalogue parallax (reduced below $1\sigma$ under the ZP shift).
+  \item \textbf{\texttt{G2}} (\texttt{2144364470950982272} / UCAC4~702-061626): A low-luminosity subgiant ($M_{G,0}=+1.65$, $G=12.64$, $A_G=0.18$) with a 42-observation \texttt{SB1} orbit ($P=460.67\pm 0.89\,\mathrm{d}$, $K_1=20.75\pm 0.30\,\mathrm{km\,s^{-1}}$, $\mathrm{sig}=69.5$) and a $26.6\,\mu\mathrm{as}$ ($\chi^2_\nu=0.95$) astrometric orbit ($P=464.43\,\mathrm{d}$, $i=126.80^\circ\pm 1.08^\circ$, $M_{2,\mathrm{RV}}=1.74\text{--}2.08\pm 0.07\,M_\odot$). Note that $P_{\mathrm{ast}}$ and $P_{\mathrm{SB1}}$ differ by $3.76\,\mathrm{d}$ ($\sim 3.4$ combined formal $\sigma$); a joint astrometric+RV refit is warranted. At $M_{G,0}=+1.65$, a single $2.08\,M_\odot$ MS star ($l=79\%$) is in $+29.1\sigma$ formal tension, and an equal-mass $1.04+1.04\,M_\odot$ inner pair ($l=13.8\%$, predicted $a_0/a_1=0.792$) sits in $+6.0\sigma$ tension with $0.936\pm 0.024$ ($+2.8\sigma$ at ZP-corrected $0.859$ holding $\sigma$ fixed).
+  \item \textbf{\texttt{G1}} (\texttt{5296714339868296192}): A second subgiant ($M_{G,0}=+1.39$, $\log g=3.18$, $\mathrm{SD}=33.4\,\mu\mathrm{as}$, $F=4004.3$) with a 34-observation \texttt{SB1} orbit ($P=1022.88\pm 4.12\,\mathrm{d}$, $e=0.543$, $K_1=23.08\pm 0.82\,\mathrm{km\,s^{-1}}$, $i=79.01^\circ\pm 0.56^\circ$), giving $M_{2,\mathrm{RV}} = 1.90\text{--}2.26\pm 0.14\,M_\odot$ ($M_{2,\min}=2.19\,M_\odot$ at $M_1=1.5\,M_\odot$). Its ratio ($0.917\pm 0.037$) places a single MS companion at $+18.2\sigma$ and an equal-mass $1.13+1.13\,M_\odot$ pair at $+3.4\sigma$ ($+1.1\sigma$ ZP-corrected).
+\end{itemize}
+
+\subsection{Tier~2A (\texttt{SB1}), Tier~2B (LIA-Only), and Demoted \texttt{G6}}
+Three additional \texttt{SB1}-supported systems---\texttt{G8} ($i=98.9^\circ$, $a_0/a_1=0.988\pm 0.088$, $M_{2,\mathrm{RV}}=1.71\text{--}2.05\,M_\odot$), \texttt{G5} ($24.0\,\mu\mathrm{as}$ SD, $\chi^2_\nu=0.78$, $a_0/a_1=1.102\pm 0.096$, $M_{2,\mathrm{RV}}=1.71\text{--}2.04\,M_\odot$), and \texttt{G7} (UCAC4~242-055443, 42-obs \texttt{SB1}, $a_0/a_1=1.087\pm 0.078$, $M_{2,\mathrm{RV}}=1.49\text{--}1.80\,M_\odot$)---yield near-unity photocenter ratios and formal single-MS tensions of $+3.0\sigma$ to $+4.6\sigma$.
+
+Two Galactic-plane leads lacking separate \texttt{SB1} rows are classified as \textbf{Tier~2B (provisional LIA-only)}: \texttt{T8} ($69.3\,\mu\mathrm{as}$ SD, $a_0/a_1=1.007\pm 0.095$, $M_{2,\mathrm{RV}}=1.70\text{--}2.04\,M_\odot$; note its elevated $\chi^2_\nu=3.38$ and modest $\mathrm{Orb/SA}=2.5\times$ warrant caution) and \texttt{T4} ($45.0\,\mu\mathrm{as}$ SD, $a_0/a_1=1.060\pm 0.227$, $M_{2,\mathrm{RV}}=2.04\text{--}2.42\pm 0.59\,M_\odot$, where the eccentric $P=1550\,\mathrm{d}, e=0.60$ grid solution improves on circular fits by $\Delta\chi^2=+113.8$). Figures~\ref{fig:t8} and~\ref{fig:t4} show their epoch-astrometry diagnostics. Gaia DR4 \path{EPOCH_PHOTOMETRY} (DataLink) gives $G$-band scatter of $2.1\,\mathrm{mmag}$ across 72 epochs for \texttt{T8} and $1.8\,\mathrm{mmag}$ across 52 epochs for \texttt{T4} (catalogue-level DataLink measurements not independently replayed from the astrometry bundle).
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=0.90\textwidth]{Phase8_Knockout_T8_4068_1187d_2.1Msun_4068184952623257856}
+\caption{Calibrated 66-month \texttt{epoch\_astrometry} verification of provisional LIA-only candidate \texttt{T8} (\texttt{4068184952623257856}): circular 1D AL periodogram (peak $P=1198.5\,\mathrm{d}$, 100/100 circular bootstrap draws within $\pm 20\%$ of $P_{\mathrm{cat}}=1187.3\,\mathrm{d}$, median $1210.6\,\mathrm{d}$), catalogue-shape 9-linear-parameter fit ($\mathrm{SD}=69.3\,\mu\mathrm{as}$, $\chi^2_\nu=3.38$, $N_{\mathrm{tr}}=67$), and observed-vs.-model wobble.}
+\label{fig:t8}
+\end{figure*}
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=0.90\textwidth]{Phase8_Knockout_T4_5944_1593d_2.5Msun_5944524394591680896}
+\caption{Calibrated 66-month \texttt{epoch\_astrometry} verification of provisional LIA-only candidate \texttt{T4} (\texttt{5944524394591680896}). Displayed panels show the catalogue-shape fit ($P=1593.0\,\mathrm{d}$, $N_{\mathrm{tr}}=49$, $\Delta\chi^2=2335.5$, $\chi^2_\nu=0.840$, $\mathrm{SD}=45.0\,\mu\mathrm{as}$, $F=695.0$) and circular periodogram (global circular bootstrap $19/100$). A separate 2D $(P,e)$ grid favours $P=1550\,\mathrm{d}, e=0.60$ ($\chi^2_\nu=0.829$) over the best circular fit by $\Delta\chi^2=+113.8$ (local fixed-$e=0.60$ median $1550\,[1450\text{--}1600]\,\mathrm{d}$).}
+\label{fig:t4}
+\end{figure*}
+
+For \texttt{G6} (\texttt{2207907760480934400}), substituting the independent 33-observation \texttt{SB1} amplitude ($K_1=25.13\pm 1.49\,\mathrm{km\,s^{-1}}$) reduces the photocenter ratio to $a_0/a_1 = 0.843\pm 0.056$ ($0.773$ ZP-corrected), $2.8\sigma$ below unity ($l_{\mathrm{med}}\approx 11.5\%$, $\sim 18\%$ ZP-corrected). We demote \texttt{G6} from the dark-companion candidate list due to likely photocenter dilution (noting this does not independently prove a luminous multiple without spectra).
+
+\subsection{Systematic Caveats}
+All eight candidates require ground-based high-resolution spectroscopy before any compact-remnant nature can be claimed:
+\begin{enumerate}
+  \item \textbf{Parallax Zero-Point and Host Parameters:} Applying GAMS's per-source parallax shift ($\Delta\varpi = +0.049\text{--}0.066\,\mathrm{mas}$) lowers $a_0/a_1$ by $8\text{--}20\%$ (Table~\ref{tab:darkness}). While $M_{2,\mathrm{RV}}(i_{\mathrm{final}})$ at fixed $(M_1, i)$ does not depend directly on $\varpi$, changing distance alters host $M_{G,0}$, inferred $M_1$, and expected companion light ratios.
+  \item \textbf{Hierarchical Inner Triples and Photometric Limits:} Although single MS companions are disfavoured for Tier~1 and Tier~2A (\texttt{T4} sits at only $+1.9\sigma$), equal-mass inner MS+MS binaries ($\sim 1+1\,M_\odot$) contribute only $2\text{--}5\%$ of $G$-band light next to $M_{G,0}\approx 0$ giants (Tier-2 triple tensions are only $0.6\text{--}1.8\sigma$). Archival 2MASS, CatWISE2020, and SkyMapper photometry show no gross excess, and none of the nine targets has a GALEX detection within $6''$, but non-detection without local depth/extinction modelling does not exclude cool white dwarfs or solar-type inner binaries. High-resolution blue/optical spectra (e.g., VLT/UVES, Magellan/MIKE, Keck/HIRES) measuring host $T_{\mathrm{eff}}, \log g, [\mathrm{Fe/H}], M_1$, composite-line limits, and RV phase are therefore essential.
+\end{enumerate}
+
+\section{101-Day Orbit Alias Test: Gaia DR4 5548704572242388224}\label{sec:alias}
+
+\texttt{Gaia DR4 5548704572242388224} ($\mathrm{RA}=92.77186^\circ$, $\mathrm{Dec}=-52.38769^\circ$, $\beta=-75.76^\circ$, $G=16.16$, $\varpi_{\mathrm{NSS}}=1.1765\pm 0.0312\,\mathrm{mas}$) has photometry consistent with a K-dwarf primary ($T_{\mathrm{eff}}=4939\,\mathrm{K}$, $\log g=4.58$, $M_{G,0}=+6.09$, $M_1=0.744\,M_\odot$). It is absent from \path{bh_two_body_orbit} and fails GAMS quality cuts (\path{q_dr3_all}, \path{q_nss41_orbit_cuts}), yet \path{nss_two_body_orbit} lists an \texttt{Orbital} solution at $P=101.416\pm 0.255\,\mathrm{d}$, $e=0.250$, $a_0=0.6635\,\mathrm{mas}$, $i=147.17^\circ\pm 8.95^\circ$ ($\mathrm{sig}=11.13$, $\mathrm{gof}=3.31$), yielding a catalogue model mass $M_2 = 3.082\,[2.566\text{--}3.716]\,M_\odot$ in \path{nss_masses} (and GAMS conditional $p_{\mathrm{tr}}=1.46\times 10^{-9}$). Crucially, \citet{Kumar2026} (\path{screen1_candidates.csv}) already identified this source ($M_2=3.054\,M_\odot$, RV ``untestable'') and explicitly flagged it as a \textbf{``short period, probable scan-law artefact,''} without publishing an alternative-period epoch fit.
+
+Here we quantify that suspicion directly on Gaia DR4's 78 AGIS-used FoV transits (675 CCD measurements, $5.07\,\mathrm{yr}$ baseline, median formal error $0.130\,\mathrm{mas}$; Table~\ref{tab:alias} and Figure~\ref{fig:alias}):
+\begin{enumerate}
+  \item \textbf{Weighted-$\chi^2$ Comparison (Fixed Shape and Equal Flexibility):} On all 78 transits ($\chi^2_5 = 720.53$), long-period orbits ($P=2131\,\mathrm{d}$ circular, $\chi^2_9=93.52$, fitted $\varpi=1.1495\,\mathrm{mas}$; $P=3000\,\mathrm{d}, e=0.3$, $\chi^2_9=90.47$, $\varpi=1.1360\,\mathrm{mas}$) beat the catalogue-shape $101.42\,\mathrm{d}$ fit ($\chi^2_9=119.54$, $\varpi=1.1869\,\mathrm{mas}$) by $\Delta\chi^2 = 26.0\text{--}29.1$ (note that unweighted RMS is nearly identical on all 78 transits, $0.241\text{--}0.246\,\mathrm{mas}$, because two late-epoch negative residuals dominate the unweighted scatter). As an \textit{a posteriori} outlier sensitivity test, applying a one-sided five-parameter residual cut ($\le -1.2\,\mathrm{mas}$) removes transits \texttt{117961059300079135} ($-2.751\,\mathrm{mas}$) and \texttt{122873471232267480} ($-1.333\,\mathrm{mas}$), leaving 76 transits ($\chi^2_5=562.31$) with the same preference ($\Delta\chi^2=25.00$, unweighted RMS $0.135$ vs.\ $0.153\,\mathrm{mas}$). To remove parameter-flexibility asymmetry, freeing $(P,e,\phi)$ equally ($e\in[0,0.8]$) across $90\text{--}115\,\mathrm{d}$ vs.\ $1000\text{--}8000\,\mathrm{d}$ yields $\chi^2=118.99$ ($P=101.31\,\mathrm{d}, e=0.273$) vs.\ $\chi^2=89.69$ ($P=2442\,\mathrm{d}, e=0.168$, $\Delta\chi^2=29.30$) on all 78 transits, and $109.37$ vs.\ $80.29$ ($\Delta\chi^2=29.08$) on clean~76. Adding an independent FoV noise floor of $0.05$ or $0.10\,\mathrm{mas}$ retains the long-period preference at $\Delta\chi^2 = 25.07$ and $17.38$, respectively.
+  \item \textbf{Cadence Alias Power and Resampling:} Near the South Ecliptic Pole ($\beta=-75.76^\circ$), the two short periodogram peaks at $45.66\,\mathrm{d}$ and $101.42\,\mathrm{d}$ satisfy the beat relation $(1/101.42 + 1/45.66)^{-1} = 31.49\,\mathrm{d} \approx (2 f_{\mathrm{prec}})^{-1}$. Evaluating noiseless fitted templates on our 300-bin circular periodogram ($101.21$ vs.\ $2141.80\,\mathrm{d}$ bins) yields a short-to-long $\Delta\chi^2$ power ratio of $587.42/627.01 = 93.7\%$ for the $2131\,\mathrm{d}$ template and a reverse ratio of $564.71/593.16 = 95.2\%$ for the $101.4\,\mathrm{d}$ template. On a 120-period circular bootstrap grid ($20\text{--}5000\,\mathrm{d}$), 96/100 (all 78) and 95/100 (clean 76) resamples select $P>1000\,\mathrm{d}$.
+  \item \textbf{Conditional Companion-Mass Interpretation:} Because the 5.07~yr baseline spans $<1$ orbital cycle at $2131\text{--}3000\,\mathrm{d}$ and no RV curve exists, the long-period orbit is a broad family rather than a uniquely constrained solution. Conditional on the refitted long-period parallaxes and $M_1=0.744\,M_\odot$, the astrometric mass function drops from $2.570\,M_\odot$ to $0.0138\text{--}0.0319\,M_\odot$ ($M_{2,\mathrm{dark}}\approx 0.24\text{--}0.33\,M_\odot$, consistent with a low-mass stellar companion such as an M~dwarf, though not spectroscopically confirmed). Thus the epoch astrometry strongly challenges the catalogue 101-day mass-gap interpretation.
+\end{enumerate}
+
+\begin{table*}[t!]
+\centering
+\caption{Calibrated 66-Month Astrometric Model Comparison for \texttt{Gaia DR4 5548704572242388224} ($M_1 = 0.744\,M_\odot$).}
+\label{tab:alias}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Model & Sample & $\chi^2$ ($\chi^2_\nu$) & $\Delta\chi^2$ vs.\ 5p & $\varpi_{\mathrm{fit}}$ [mas] & $a_0$ [mas] & RMS [mas] & $f_{M,\mathrm{ast}}$ [$M_\odot$] & $M_{2,\mathrm{dark}}$ [$M_\odot$] \\
+\midrule
+5-param Single Star & All 78 & 720.53 (9.87) & 0.0 & --- & --- & --- & --- & --- \\
+7-param Acceleration & All 78 & 294.06 (4.14) & 426.5 & --- & --- & --- & --- & --- \\
+Catalogue shape ($101.42\,\mathrm{d}, e=0.25$) & All 78 & 119.54 (1.73) & 601.0 & 1.1869 & 0.692 & 0.241 & 2.570 & 3.70 \\
+Long-period circ.\ ($2131\,\mathrm{d}$) & All 78 & 93.52 (1.36) & 627.0 & 1.1495 & 0.931 & 0.242 & 0.0156 & 0.25 \\
+Long-period ecc.\ ($3000\,\mathrm{d}, e=0.3$) & All 78 & 90.47 (1.31) & 630.0 & 1.1360 & 1.466 & 0.246 & 0.0319 & 0.33 \\
+Free $(P,e,\phi)$ short ($101.31\,\mathrm{d}, e=0.27$) & All 78 & 118.99 (1.72) & 601.5 & --- & --- & --- & --- & --- \\
+Free $(P,e,\phi)$ long ($2442\,\mathrm{d}, e=0.17$) & All 78 & 89.69 (1.30) & 630.8 & --- & --- & --- & --- & --- \\
+\midrule
+5-param Single Star & Clean 76 & 562.31 (7.92) & 0.0 & --- & --- & --- & --- & --- \\
+7-param Acceleration & Clean 76 & 261.14 (3.79) & 301.2 & --- & --- & --- & --- & --- \\
+Catalogue shape ($101.42\,\mathrm{d}, e=0.25$) & Clean 76 & 110.60 (1.65) & 451.7 & 1.1855 & 0.644 & 0.153 & --- & --- \\
+Long-period circ.\ ($2131\,\mathrm{d}$) & Clean 76 & 85.60 (1.28) & 476.7 & 1.1498 & 0.894 & 0.135 & 0.0138 & 0.24 \\
+Free $(P,e,\phi)$ short vs.\ long & Clean 76 & 109.37 vs.\ 80.29 & +29.08 & --- & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+}
+\smallskip
+\begin{minipage}{\textwidth}
+\scriptsize \textit{Notes:} $\varpi_{\mathrm{fit}}$ is the per-model refitted parallax used in $f_{M,\mathrm{ast}}$; RMS is unweighted transit-level residual RMS. Clean~76 excludes two transits with 5p residual $\le -1.2\,\mathrm{mas}$ (\texttt{117961059300079135} and \texttt{122873471232267480}) as a sensitivity check. $M_{2,\mathrm{dark}}$ values are conditional on each model's fitted parallax and zero companion light, and do not confirm companion spectral type.
+\end{minipage}
+\end{table*}
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=0.74\textwidth]{Phase6_BH1_Alias_Knockout}
+\caption{Epoch-astrometry alias diagnostic for \texttt{Gaia DR4 5548704572242388224} (internal plot label ``BH1'' is a project tag for this source and does not refer to \textit{Gaia}~BH1). \textit{Top left:} Circular 1D AL periodograms on all~78 and clean~76 transits peak broadly at $P>1500\,\mathrm{d}$. \textit{Top right:} Noiseless fitted-template circular periodograms showing $93.7\%$ and $95.2\%$ cross-peak $\Delta\chi^2$ power ratios between $101.2\,\mathrm{d}$ and $2141.8\,\mathrm{d}$. \textit{Bottom:} Observed minus five-parameter AL orbit fits for $101.4\,\mathrm{d}$ (clean~76, $\chi^2_\nu=1.65$) and $2131\,\mathrm{d}$ (all~78, $\chi^2_\nu=1.36$; note different sample/axis scales; matched-sample $\chi^2$ and RMS values are listed in Table~\ref{tab:alias}).}
+\label{fig:alias}
+\end{figure*}
+
+\section{Nominal Post-2027 Phase Markers}\label{sec:ephem}
+
+Table~\ref{tab:ephem} lists the \textit{first} nominal occurrence after 2027-01-01 of radial-velocity maxima ($\omega_1+\nu=0^\circ$), minima ($\omega_1+\nu=180^\circ$), and edge-on inferior conjunction phase markers ($\omega_1+\nu=+90^\circ$, primary behind companion under positive-receding RV convention), propagated from Gaia DR4 \path{J2017.5} ($\mathrm{JD}\,2457936.875$~TCB) using \texttt{SB1} elements for \texttt{G1}--\texttt{G8} and LIA-conditional elements for \texttt{T8} and \texttt{T4}. The rightmost column gives the approximate minimum cycle-propagated timing uncertainty ($\sigma_t \approx N_{\mathrm{cyc}}\sigma_P$, excluding $T_0$/$\omega_1$ covariance). For \texttt{G2} ($\pm 7\,\mathrm{d}$), \texttt{G3} ($\pm 6\,\mathrm{d}$), and \texttt{G1} ($\pm 17\,\mathrm{d}$), 2027--2029 phases are tightly bounded; for \texttt{G8} ($\pm 185\,\mathrm{d}$) and \texttt{T4} ($\pm 486\,\mathrm{d}$), new spectroscopy is required to re-lock phase. Note that near-edge-on inclinations ($79^\circ\text{--}99^\circ$) do not imply geometric eclipses or observable self-lensing without impact-parameter modelling against host and Einstein radii.
+
+\begin{table*}[t!]
+\centering
+\caption{First Nominal Post-2027 Radial-Velocity and Conjunction Phase Markers (Ref: Gaia DR4 J2017.5 TCB).}
+\label{tab:ephem}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{@{}lrrrrcccc@{}}
+\toprule
+ID (Model) & RA [$^\circ$] & Dec [$^\circ$] & $G$ & $i_{\mathrm{final}}$ & Next RV Max & Next RV Min & Next Conjunction & $\sigma_t$ [d] \\
+\midrule
+G3 (SB1) & 294.10419 & $-35.37898$ & 12.12 & 84.7$^\circ$ & 2029-01-06 & 2027-02-21 & 2029-03-19 & $\pm$6 \\
+G2 (SB1) & 282.25659 & $+50.31669$ & 12.64 & 126.8$^\circ$ & 2027-01-28 & 2027-06-13 & 2027-04-08 & $\pm$7 \\
+G1 (SB1) & 135.18802 & $-64.16719$ & 12.65 & 79.0$^\circ$ & 2027-11-05 & 2029-04-21 & 2029-01-20 & $\pm$17 \\
+\midrule
+G8 (SB1) & 168.95354 & $-51.61193$ & 13.78 & 98.9$^\circ$ & 2027-08-25 & 2028-12-19 & 2028-05-19 & $\pm$185 \\
+G5 (SB1) & 249.48549 & $-54.08768$ & 12.62 & 34.3$^\circ$ & 2028-10-27 & 2027-05-15 & 2029-02-22 & $\pm$26 \\
+G7 (SB1) & 183.14141 & $-41.68349$ & 12.99 & 37.4$^\circ$ & 2027-11-03 & 2027-02-03 & 2028-03-18 & $\pm$40 \\
+\midrule
+T8 (LIA) & 265.15103 & $-24.87680$ & 13.57 & 95.2$^\circ$ & 2029-10-20 & 2028-03-24 & 2027-05-16 & $\pm$22 \\
+T4 (LIA) & 247.66195 & $-43.48048$ & 14.23 & 98.5$^\circ$ & 2029-02-06 & 2029-10-29 & 2029-07-12 & $\pm$486 \\
+\midrule
+G6 (SB1) & 341.02397 & $+62.20934$ & 14.00 & 66.5$^\circ$ & 2028-04-06 & 2027-06-20 & 2027-01-10 & $\pm$24 \\
+\bottomrule
+\end{tabular}
+}
+\smallskip
+\begin{minipage}{\textwidth}
+\scriptsize \textit{Notes:} First nominal dates after 2027-01-01 (subsequent cycles through 2030 omitted); $\sigma_t = N_{\mathrm{cyc}}\sigma_P$ is the lower-bound timing uncertainty from period error alone. \texttt{T8} and \texttt{T4} dates are LIA-conditional; \texttt{G6} is demoted.
+\end{minipage}
+\end{table*}
+
+\section{Prior-Mention Audit and Reproducibility}\label{sec:novelty}
+
+We audited all exact 19-digit Gaia DR4 source IDs (stored as integer strings, plus linked DR2/DR3 aliases) across: (i) a bounded arXiv scan of 286 full-text HTML/PDF papers (220 December~2026 Gaia submissions indexed through 2026 December~15~UTC, 58 DR3 compact-object papers, and eight targeted leads), (ii) live ESA DR4 TAP tables and GAMS (queried 2026 December~16--17), (iii) public December~2026 Zenodo deposits (including \citealt{Kumar2026} and records 24752647, 24785335, 24883529, 24886963, 24903799, 25022863, 25098777, 25105725, 25107657, and 25260040), (iv) independent repositories (Skydex, Space Dealer AS-028/AS-044, Wilson), and (v) SIMBAD. Electronic tables detached from arXiv source packages (e.g., Zhou \& Gu 2026) and unindexed private work are outside this bounded audit.
+
+\begin{itemize}
+  \item \textbf{\texttt{G1, G2, G3, G5, G7, G8, T8} (and demoted \texttt{G6}, excluded \texttt{G4}):} All appeared in the 40,748-row raw orbit-quality input table (\path{data/quality_sample.csv.gz}) of \citet{Kumar2026}, and none entered its 48-source \path{screen1_candidates.csv} (excluded by $\log g < 3.8$ and missing primary-mass fields). \texttt{G2} (UCAC4~702-061626) and \texttt{G7} (UCAC4~242-055443) are previously catalogued DR3 spectroscopic binaries without compact-companion classifications. In our searched corpus through 2026 December~17, we found no prior individual compact-companion interpretation for any of these sources.
+  \item \textbf{\texttt{T4} (\texttt{5944524394591680896}):} Absent from both Kumar files and from all other searched external lists beyond ESA DR4 and GAMS.
+  \item \textbf{\texttt{Gaia DR4 5548704572242388224}:} Previously listed in \citet{Kumar2026}'s \path{screen1_candidates.csv} ($P=101.4162\,\mathrm{d}$, $M_2=3.054\,M_\odot$, status ``short period, probable scan-law artefact''). Our contribution is the quantified 78-transit epoch-astrometry comparison, equal-flexibility free-$(P,e,\phi)$ test, and long-period orbit family analysis.
+\end{itemize}
+
+\paragraph{Data Availability.} The companion Zenodo/GitHub archive provides the analysis notebook (\path{GaiaDR4_Forensic_Astrometry_Pipeline.ipynb}), revised master table (\path{Final9_Revised_MasterCatalog_v2.csv}), full 35-source double-blindspot table (\path{Phase8B_ALL_PureDoubleBlindspot_fM055.csv}), epoch scorecard (\path{Phase9_Gold8_Knockout_Scorecard.csv}), calibrated DataLink \path{epoch_astrometry} CSVs for all inspected targets, and the LaTeX source.
+
+\FloatBarrier
+{\small
+\begin{thebibliography}{9}
+\bibitem[Arenou et al.(2026)]{Arenou2026}
+Arenou, F., et al., 2026, \textit{Gaia Data Release 4: Astrometric processing and non-single stars}, arXiv:2612.04623.
+
+\bibitem[Bashi et al.(2026)]{Bashi2026}
+Bashi, D., et al., 2026, \textit{Gaia Data Release 4: Radial-velocity orbital solutions (LIA)}, arXiv:2612.02782.
+
+\bibitem[El-Badry et al.(2024)]{ElBadry2024}
+El-Badry, K., et al., 2024, \textit{A 1.9 Solar-Mass Neutron Star Candidate in a 2-Year Orbit}, The Open Journal of Astrophysics, 7, doi:10.33232/001c.116675 (arXiv:2402.06722).
+
+\bibitem[Gaia Collaboration(2026)]{GaiaDR4}
+Gaia Collaboration, 2026, \textit{Gaia Data Release 4. Content and Properties}, A\&A (accepted), arXiv:2612.06191; ESA Gaia DR4 Documentation \S6.1.1.3 and Epoch Astrometry Schema.
+
+\bibitem[Halbwachs et al.(2023)]{Halbwachs2023}
+Halbwachs, J.-L., et al., 2023, \textit{Gaia Data Release 3: Astrometric binary star processing}, A\&A, 674, A9, doi:10.1051/0004-6361/202243782.
+
+\bibitem[Kumar(2026)]{Kumar2026}
+Kumar, G., 2026, \textit{Two dark-companion candidates above the white dwarf mass limit in Gaia DR4 astrometric binaries}, Zenodo (2026 December~8), doi:10.5281/zenodo.24969918.
+
+\bibitem[Shahaf et al.(2026)]{Shahaf2026}
+Shahaf, S., et al., 2026, \textit{Triage of the Gaia DR4 astrometric orbits. I. A living catalog and the first neutron-star harvest}, A\&A (submitted, 2026 December~9), arXiv:2612.15890.
+\end{thebibliography}
+}
+
+\end{document}
